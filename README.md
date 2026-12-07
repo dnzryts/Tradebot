@@ -127,6 +127,10 @@ tradebot/
 - Sentiment is derived mainly from price action. The economic calendar (ForexFactory, no key) pauses new bot trades around high-impact news. Headline sentiment (Alpha Vantage, optional free key) adds a 20% factor for forex, gold, US indices and crypto. Neither has been backtested.
 - Paper mode runs an accelerated synthetic market (about 18 s per candle) for demonstration. Its results don't predict live performance.
 
+## Developer
+
+Developed by **Dinesh Kumar**.
+
 ## License
 
 [MIT](LICENSE)

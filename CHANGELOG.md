@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.20.1] - 2026-12-07
+### Added
+- **Developer credit.** "Developed by Dinesh Kumar" now appears under the welcome slides and at the foot of the lock screen, and as a Developer row in Profile → About.
+
 ## [1.20.0] - 2026-11-28
 ### Added
 - **See when Max lot limits a trade's size.** The bot sizes each trade from Risk per trade: lot = (equity × risk % × market-mood adjustment) ÷ (stop distance × $ per point per lot). Max lot then caps that. Until now the cap applied silently.

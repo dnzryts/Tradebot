@@ -186,6 +186,7 @@
   };
   const icon = (n, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24">${P[n]}</svg>`;
   const logo = `<div class="logo"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>`;
+  const DEVELOPER = 'Dinesh Kumar';
 
   /* ================= SCREENS ================= */
   function render() {
@@ -208,6 +209,7 @@
       <div class="slides">${slides.map(s => `<div class="slide"><div class="art">${icon(s.ic, '')}</div><h1>${s.t}</h1><p>${s.d}</p></div>`).join('')}</div>
       <div class="dots">${slides.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>
       <button class="btn" id="next">Continue</button>
+      <div class="devcredit">Developed by <b>${DEVELOPER}</b></div>
     </div>`;
     const go = k => { i = k; $$('.slide').forEach(s => s.style.transform = `translateX(-${i * 100}%)`); $$('.dots i').forEach((d, n) => d.classList.toggle('on', n === i)); $('#next').textContent = i === slides.length - 1 ? 'Get started' : 'Continue'; };
     const finish = () => { S.onboarded = true; store.set('onboarded', true); render(); };
@@ -270,6 +272,7 @@
       ${S.profile.biometric ? `<button class="fp" id="fp">${icon('fp', '')}</button>` : '<div style="height:30px"></div>'}
       <div class="pin-dots">${'<i></i>'.repeat(6)}</div>
       <div class="keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<span></span><button data-n="0">0</button><button data-n="del">${icon('del')}</button></div>
+      <div class="devcredit">Developed by <b>${DEVELOPER}</b></div>
     </div>`;
     const dots = () => $$('.pin-dots i').forEach((d, k) => d.classList.toggle('on', k < pin.length));
     const unlock = () => { S.unlocked = true; S.privacy = !!S.prefs.hideByDefault; document.documentElement.classList.toggle('private', S.privacy); render(); boot(); };
@@ -485,7 +488,8 @@
         <button class="btn small" id="whatsnew">What's new</button></div>
       <div class="kv"><span>Built</span><b>${esc(built)}</b></div>
       <div class="kv"><span>Commit</span><b class="mono">${esc(BUILD.commit || '—')}</b></div>
-      <div class="kv"><span>Connection</span><b>${esc(conn)}</b></div>`;
+      <div class="kv"><span>Connection</span><b>${esc(conn)}</b></div>
+      <div class="kv"><span>Developer</span><b>${DEVELOPER}</b></div>`;
   }
   /* Minimal Markdown → HTML for CHANGELOG.md (headings, nested bullets, bold, code). */
   function mdToHtml(md) {
